@@ -1,12 +1,8 @@
 import { useState } from 'react';
-import { Clock, MapPin, Phone, ExternalLink, Dumbbell, ArrowRight, UserCheck } from 'lucide-react';
-import { IRON_GYM_PROFILE } from '../data/ironGymData';
+import { Clock, MapPin, Phone, ExternalLink, Dumbbell, ArrowUpRight, UserCheck } from 'lucide-react';
+import { buildWhatsAppLink, IRON_GYM_PROFILE } from '../data/ironGymData';
 import { buildGoalPlan } from '../utils/ironGymLogic';
 import type { FitnessGoalKey } from '../types/ironGym';
-
-interface ScheduleAndLocationProps {
-  onReserveGoalTrial: (goalText: string, zoneTitle: string) => void;
-}
 
 const GOALS: Array<{ key: FitnessGoalKey; label: string }> = [
   { key: 'muscle', label: 'Muscle Building' },
@@ -14,48 +10,55 @@ const GOALS: Array<{ key: FitnessGoalKey; label: string }> = [
   { key: 'beginner-strength', label: 'Beginner Foundation' },
 ];
 
-export function ScheduleAndLocation({ onReserveGoalTrial }: ScheduleAndLocationProps) {
+export function ScheduleAndLocation() {
   const [goalKey, setGoalKey] = useState<FitnessGoalKey>('muscle');
   const plan = buildGoalPlan(goalKey);
+
+  const planWhatsAppHref = buildWhatsAppLink(
+    `Hello Iron Gym Abbottabad, I am interested in the ${plan.goalTitle} routine with Coach Jahangir Bhai.`
+  );
 
   return (
     <section
       id="schedule"
-      className="py-14 lg:py-20 bg-[var(--bg-alt)] border-b border-[var(--border-hairline)] transition-colors duration-200"
+      className="scroll-mt-20 py-24 lg:py-32 bg-[var(--iron-bg-alt)] text-[var(--iron-ink)] border-b border-[var(--iron-line)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-10">
-          <p className="text-sm font-medium text-[var(--accent-gold)] mb-1">
-            03. Weekly Timings, Location &amp; Goal Planner
+        <div className="mb-12 pb-6 border-b border-[var(--iron-line)]">
+          <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#D4AF37] mb-2">
+            03 / TIMINGS, LANDMARKS &amp; FLOOR ROUTINE
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+          <h2 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-[#F4F4F5] leading-[0.98]">
             Hours, Jadoon Colony Landmarks &amp; Floor Routine
           </h2>
+          <p className="text-base text-[#A1A1AA] mt-3 max-w-2xl leading-relaxed">
+            Open six days a week on Murree Road with separate men’s and ladies’ batches.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left: Verified Weekly Hours + Directions Card */}
-          <div className="lg:col-span-6 bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-xl p-6 flex flex-col justify-between space-y-6">
+          <div className="lg:col-span-6 min-w-0 bg-[var(--iron-panel)] border border-[var(--iron-line)] rounded-xl p-6 flex flex-col justify-between space-y-6">
             <div>
               <div className="flex items-center justify-between gap-2 mb-4">
-                <h3 className="font-display text-2xl font-bold text-[var(--text-primary)]">
+                <h3 className="font-display text-2xl font-bold text-[#F4F4F5]">
                   Opening Hours &amp; Separate Shifts
                 </h3>
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent-gold)]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D4AF37]">
                   <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Friday Day Off</span>
                 </span>
               </div>
 
-              <dl className="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)] text-sm">
+              <dl className="divide-y divide-[var(--iron-line)] border-t border-b border-[var(--iron-line)] text-sm">
                 {IRON_GYM_PROFILE.weeklyHours.map((item) => (
                   <div key={item.day} className="py-2.5 flex items-center justify-between gap-4">
-                    <dt className="text-[var(--text-label)] font-medium">{item.day}</dt>
+                    <dt className="text-[#D4D4D8] font-medium">{item.day}</dt>
                     <dd
                       className={`font-mono text-xs tabular-nums ${
                         item.open
-                          ? 'text-[var(--text-primary)]'
-                          : 'text-[var(--text-danger)] font-semibold'
+                          ? 'text-[#F4F4F5]'
+                          : 'text-[#FB7185] font-semibold'
                       }`}
                     >
                       {item.hours}
@@ -64,40 +67,45 @@ export function ScheduleAndLocation({ onReserveGoalTrial }: ScheduleAndLocationP
                 ))}
               </dl>
 
-              <p className="text-xs text-[var(--text-muted)] mt-3 leading-relaxed">
-                Separate morning/evening batches for men and dedicated daytime hours for ladies.
-                Call{' '}
-                <span className="font-mono text-[var(--text-primary)] tabular-nums">
+              <p className="text-xs text-[#A1A1AA] mt-3 leading-relaxed">
+                Separate morning and evening batches for men and dedicated afternoon hours for
+                ladies. Call{' '}
+                <span className="font-mono text-[#D4AF37] tabular-nums">
                   {IRON_GYM_PROFILE.phoneDisplay}
                 </span>{' '}
-                to confirm today’s ladies’ slot timing before visiting.
+                to confirm today’s ladies’ slot before visiting.
               </p>
             </div>
 
-            <div className="pt-5 border-t border-[var(--border-hairline)] space-y-3 text-sm">
+            <div className="mt-auto pt-5 border-t border-[var(--iron-line)] space-y-3 text-sm">
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[var(--accent-crimson)] shrink-0 mt-0.5" aria-hidden="true" />
+                <MapPin
+                  className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
                 <div>
-                  <p className="text-[var(--text-primary)] font-medium">{IRON_GYM_PROFILE.address}</p>
-                  <p className="text-xs text-[var(--text-muted)] mt-0.5">{IRON_GYM_PROFILE.landmark}</p>
+                  <p className="text-[#F4F4F5] font-medium">{IRON_GYM_PROFILE.address}</p>
+                  <p className="text-xs text-[#A1A1AA] mt-0.5">
+                    {IRON_GYM_PROFILE.landmark}
+                  </p>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 pt-1 text-xs">
+              <div className="flex flex-wrap items-center gap-3 pt-1 text-xs">
                 <a
                   href={IRON_GYM_PROFILE.coordinates.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-semibold text-[var(--accent-gold)] hover:underline"
+                  className="min-h-12 px-3.5 inline-flex items-center gap-1.5 font-semibold text-white bg-[#E11D48] hover:bg-[#BE123C] rounded-lg transition-colors"
                 >
                   <span>Open on Google Maps</span>
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
                 <a
                   href={IRON_GYM_PROFILE.telHref}
-                  className="inline-flex items-center gap-1.5 font-mono text-[var(--text-primary)] hover:text-[var(--accent-gold)]"
+                  className="min-h-12 px-3.5 inline-flex items-center gap-1.5 font-mono text-[#F4F4F5] border border-[var(--iron-line-strong)] bg-[#0D0E12] hover:border-[#D4AF37] rounded-lg transition-colors"
                 >
-                  <Phone className="w-3.5 h-3.5 text-[var(--accent-crimson)]" aria-hidden="true" />
+                  <Phone className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
                   <span>{IRON_GYM_PROFILE.phoneDisplay}</span>
                 </a>
               </div>
@@ -105,12 +113,12 @@ export function ScheduleAndLocation({ onReserveGoalTrial }: ScheduleAndLocationP
           </div>
 
           {/* Right: Interactive Goal & Machine Planner */}
-          <div className="lg:col-span-6 bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-xl p-6 flex flex-col justify-between space-y-6">
+          <div className="lg:col-span-6 min-w-0 bg-[var(--iron-panel)] border border-[var(--iron-line)] rounded-xl p-6 flex flex-col justify-between space-y-6">
             <div>
-              <h3 className="font-display text-2xl font-bold text-[var(--text-primary)] mb-1">
+              <h3 className="font-display text-2xl font-bold text-[#F4F4F5] mb-1">
                 Coach Jahangir’s Goal &amp; Routine Preview
               </h3>
-              <p className="text-sm text-[var(--text-muted)] mb-5">
+              <p className="text-sm text-[#A1A1AA] mb-5">
                 Pick your primary training target to see the Iron Gym floor stations and free weekly
                 coaching plan prepared for you on arrival.
               </p>
@@ -127,10 +135,11 @@ export function ScheduleAndLocation({ onReserveGoalTrial }: ScheduleAndLocationP
                       key={g.key}
                       type="button"
                       onClick={() => setGoalKey(g.key)}
-                      className={`py-2.5 px-3 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
+                      aria-pressed={active}
+                      className={`min-h-12 px-3 text-xs font-semibold rounded-lg border transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] ${
                         active
-                          ? 'bg-[var(--accent-crimson)] text-white border-[var(--accent-crimson)] font-semibold'
-                          : 'bg-[var(--bg-canvas)] text-[var(--text-label)] border-[var(--border-hairline)] hover:border-[var(--accent-gold)]'
+                          ? 'bg-[#E11D48] text-white border-[#E11D48]'
+                          : 'bg-[#0D0E12] text-[#D4D4D8] border-[var(--iron-line)] hover:border-[#D4AF37]'
                       }`}
                     >
                       {g.label}
@@ -141,51 +150,58 @@ export function ScheduleAndLocation({ onReserveGoalTrial }: ScheduleAndLocationP
 
               <div
                 data-testid="goal-plan-card"
-                className="p-5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] space-y-4"
+                className="p-5 rounded-xl border border-[var(--iron-line)] bg-[#0D0E12] space-y-4"
               >
                 <div>
-                  <p className="text-xs font-medium text-[var(--accent-gold)] mb-1">
+                  <p className="text-xs font-semibold text-[#D4AF37] mb-1">
                     Recommended Split
                   </p>
-                  <h4 className="font-display text-2xl font-bold text-[var(--text-primary)]">
+                  <h4 className="font-display text-2xl font-bold text-[#F4F4F5]">
                     {plan.goalTitle}
                   </h4>
-                  <p className="text-xs text-[var(--text-label)] mt-1">{plan.splitLabel}</p>
+                  <p className="text-xs text-[#D4D4D8] mt-1">{plan.splitLabel}</p>
                 </div>
 
                 <div>
-                  <p className="text-xs font-medium text-[var(--text-muted)] mb-2">
+                  <p className="text-xs font-medium text-[#A1A1AA] mb-2">
                     Primary Floor Stations
                   </p>
-                  <ul className="space-y-1.5 text-xs text-[var(--text-primary)]">
+                  <ul className="space-y-1.5 text-xs text-[#F4F4F5]">
                     {plan.stations.map((station) => (
                       <li key={station} className="flex items-center gap-2">
-                        <Dumbbell className="w-3.5 h-3.5 text-[var(--accent-crimson)] shrink-0" aria-hidden="true" />
+                        <Dumbbell
+                          className="w-3.5 h-3.5 text-[#FB7185] shrink-0"
+                          aria-hidden="true"
+                        />
                         <span>{station}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="pt-3 border-t border-[var(--border-hairline)] flex items-start gap-2 text-xs text-[var(--text-body)]">
-                  <UserCheck className="w-4 h-4 text-[var(--accent-gold)] shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="pt-3 border-t border-[var(--iron-line)] flex items-start gap-2 text-xs text-[#A1A1AA]">
+                  <UserCheck
+                    className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
                   <span>{plan.nutritionFocus}</span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs text-[var(--text-muted)]">
+            <div className="mt-auto pt-4 border-t border-[var(--iron-line)] flex flex-wrap items-center justify-between gap-3">
+              <p className="text-xs text-[#A1A1AA]">
                 Included free inside your regular monthly membership
               </p>
-              <button
-                type="button"
-                onClick={() => onReserveGoalTrial(plan.goalTitle, plan.recommendedZoneTitle)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[var(--accent-crimson)] hover:bg-[var(--accent-crimson-hover)] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+              <a
+                href={planWhatsAppHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 min-h-12 px-5 text-xs font-semibold text-white bg-[#E11D48] hover:bg-[#BE123C] rounded-lg transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
               >
-                <span>Reserve Trial for This Plan</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </button>
+                <span>Ask Coach on WhatsApp</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>

@@ -1,9 +1,12 @@
 import { useState } from 'react';
-import { Dumbbell } from 'lucide-react';
+import { IronGymMonogram } from './BrandMarkAndIcons';
 
 interface ResilientImageProps {
   src: string;
   alt: string;
+  width?: number;
+  height?: number;
+  loading?: 'eager' | 'lazy';
   titleFallback?: string;
   className?: string;
 }
@@ -11,6 +14,9 @@ interface ResilientImageProps {
 export function ResilientImage({
   src,
   alt,
+  width,
+  height,
+  loading = 'lazy',
   titleFallback = 'Iron Gym Abbottabad',
   className = 'w-full h-full object-cover',
 }: ResilientImageProps) {
@@ -21,12 +27,10 @@ export function ResilientImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-[var(--bg-surface)] text-[var(--accent-gold)] p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#161820] text-[#F4F4F5] p-6 text-center ${className}`}
       >
-        <Dumbbell className="w-8 h-8 mb-2 opacity-85" aria-hidden="true" />
-        <span className="text-sm font-medium text-[var(--text-primary)] tracking-tight">
-          {titleFallback}
-        </span>
+        <IronGymMonogram size="lg" />
+        <span className="mt-3 text-sm font-medium tracking-tight">{titleFallback}</span>
       </div>
     );
   }
@@ -35,6 +39,10 @@ export function ResilientImage({
     <img
       src={src}
       alt={alt}
+      width={width}
+      height={height}
+      loading={loading}
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}

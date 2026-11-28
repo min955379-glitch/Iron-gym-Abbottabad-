@@ -1,4 +1,13 @@
-import type { IronGymFaqItem, IronGymGalleryItem, IronGymReview, IronGymZone } from '../types/ironGym';
+import type {
+  IronGymFaqItem,
+  IronGymGalleryItem,
+  IronGymReview,
+  IronGymZone,
+} from '../types/ironGym';
+
+export function buildWhatsAppLink(message: string): string {
+  return `https://wa.me/923109809394?text=${encodeURIComponent(message)}`;
+}
 
 export const IRON_GYM_PROFILE = {
   name: 'Iron Gym',
@@ -11,7 +20,9 @@ export const IRON_GYM_PROFILE = {
   phoneDisplay: '0310-9809394',
   phoneIntl: '+92 310 9809394',
   telHref: 'tel:+923109809394',
-  whatsappHref: 'https://wa.me/923109809394',
+  whatsappHref: buildWhatsAppLink(
+    'Hello Iron Gym Abbottabad, I would like information about membership, batches, and timings.'
+  ),
   address: 'Murree Road, Jadoon Colony, Abbottabad, Khyber Pakhtunkhwa, Pakistan',
   landmark: 'Opposite MNAK Restaurant / Hotel & Orush CNG Station',
   coordinates: {
@@ -57,7 +68,9 @@ export const IRON_GYM_PROFILE = {
       title: 'Signature Timber-Slat Wall & Roman Chair Zone',
       caption:
         'Charcoal backdrop with warm gold Iron Gym lettering, wooden slat paneling, and burgundy-padded core stations.',
-      imageUrl: '/src/assets/images/irongym/iron_floor_1.jpg',
+      imageUrl: '/src/assets/images/irongym/iron_floor_1.webp',
+      width: 960,
+      height: 476,
       imagePosition: 'object-[6%_center]',
     },
     {
@@ -65,35 +78,45 @@ export const IRON_GYM_PROFILE = {
       title: 'Preacher Curl Bench & Mirrored Floor',
       caption:
         'Heavy-duty preacher station with EZ-curl plates, warm LED floor skirting, and full-wall mirrors overlooking Abbottabad.',
-      imageUrl: '/src/assets/images/irongym/iron_floor_2.jpg',
+      imageUrl: '/src/assets/images/irongym/iron_floor_2.webp',
+      width: 900,
+      height: 904,
     },
     {
       id: 'gallery-cables',
       title: 'Precor Cable Crossover & Pulling Station',
       caption:
         'Commercial dual-stack cable crossover, pull-up bars, and high-visibility crimson and gold floor accents.',
-      imageUrl: '/src/assets/images/irongym/iron_logo_banner.jpg',
+      imageUrl: '/src/assets/images/irongym/iron_logo_banner.webp',
+      width: 1079,
+      height: 1438,
     },
     {
       id: 'gallery-ropes',
       title: 'Braided Rope & Cable Attachment Rack',
       caption:
         'Heavy-duty leather-gripped triceps ropes and precision pin-loaded cable towers for upper-body hypertrophy.',
-      imageUrl: '/src/assets/images/irongym/iron_floor_3.jpg',
+      imageUrl: '/src/assets/images/irongym/iron_floor_3.webp',
+      width: 1100,
+      height: 1466,
     },
     {
       id: 'gallery-mural',
       title: 'Fitness, Diet & Power Typography Wall',
       caption:
         'Sunlit training corridor featuring Iron Gym’s crimson and black fitness, nutrition, and bodybuilding wall mural.',
-      imageUrl: '/src/assets/images/irongym/iron_floor_4.jpg',
+      imageUrl: '/src/assets/images/irongym/iron_floor_4.webp',
+      width: 1100,
+      height: 770,
     },
     {
       id: 'gallery-grip',
       title: 'Tri-Grip Plates & Wrist Conditioning Gear',
       caption:
         'Dedicated Iron Fist tri-grip plates and forearm roller accessories for grip endurance and isolation work.',
-      imageUrl: '/src/assets/images/irongym/iron_floor_5.jpg',
+      imageUrl: '/src/assets/images/irongym/iron_floor_5.webp',
+      width: 760,
+      height: 1014,
     },
   ] satisfies IronGymGalleryItem[],
 };
@@ -108,7 +131,9 @@ export const IRON_GYM_ZONES: IronGymZone[] = [
     coachingNote: 'Form coaching included free',
     summary:
       'Anchored by heavy burgundy-upholstered benches, angled EZ-curl bars, and full-wall mirrors so you can lock in clean hypertrophy technique.',
-    imageUrl: '/src/assets/images/irongym/iron_floor_2.jpg',
+    imageUrl: '/src/assets/images/irongym/iron_floor_2.webp',
+    width: 900,
+    height: 904,
   },
   {
     id: 'precor-cable-rig',
@@ -119,7 +144,9 @@ export const IRON_GYM_ZONES: IronGymZone[] = [
     coachingNote: 'Smooth pulley maintenance',
     summary:
       'Dual-stack Precor cable tower equipped for chest flyes, lat pulldowns, face pulls, and multi-grip chin-ups under bright mirror lighting.',
-    imageUrl: '/src/assets/images/irongym/iron_logo_banner.jpg',
+    imageUrl: '/src/assets/images/irongym/iron_logo_banner.webp',
+    width: 1079,
+    height: 1438,
   },
   {
     id: 'tricep-grip-station',
@@ -130,7 +157,9 @@ export const IRON_GYM_ZONES: IronGymZone[] = [
     coachingNote: 'Targeted arm & grip routines',
     summary:
       'Leather-gripped tricep pushdown ropes, V-bars, and Iron Fist 2.5 kg tri-grip plate rollers tailored for forearm density and arm strength.',
-    imageUrl: '/src/assets/images/irongym/iron_floor_3.jpg',
+    imageUrl: '/src/assets/images/irongym/iron_floor_3.webp',
+    width: 1100,
+    height: 1466,
   },
   {
     id: 'cardio-conditioning',
@@ -141,7 +170,9 @@ export const IRON_GYM_ZONES: IronGymZone[] = [
     coachingNote: 'Heart-rate & fat-loss guidance',
     summary:
       'Well-maintained motorized treadmills and upright cycling stations supporting daily fat loss, stamina conditioning, and warm-ups.',
-    imageUrl: '/src/assets/images/irongym/iron_floor_4.jpg',
+    imageUrl: '/src/assets/images/irongym/iron_floor_4.webp',
+    width: 1100,
+    height: 770,
   },
   {
     id: 'coaching-diet-plans',
@@ -150,11 +181,13 @@ export const IRON_GYM_ZONES: IronGymZone[] = [
     level: 'Men & Women Beginners',
     equipmentFocus: 'Custom Split + Nutrition Guidance',
     coachingNote: 'Zero extra fee on monthly plans',
-      summary:
-        'Train with Coach Jahangir Bhai for daily workout programming, machine orientation, and practical home-cooked meal plans at no extra fee.',
-      imageUrl: '/src/assets/images/irongym/iron_floor_1.jpg',
-      imagePosition: 'object-[6%_center]',
-    },
+    summary:
+      'Train with Coach Jahangir Bhai for daily workout programming, machine orientation, and practical home-cooked meal plans at no extra fee.',
+    imageUrl: '/src/assets/images/irongym/iron_floor_1.webp',
+    width: 960,
+    height: 476,
+    imagePosition: 'object-[6%_center]',
+  },
   {
     id: 'changing-ventilation',
     title: 'Ventilated Floor, Lighting & Changing Room',
@@ -164,7 +197,9 @@ export const IRON_GYM_ZONES: IronGymZone[] = [
     coachingNote: 'Verified spotless & odor-free',
     summary:
       'Clean changing room, proper cross-ventilation with zero gym odor, crisp lighting for physique check-ins, and high-energy floor sound.',
-    imageUrl: '/src/assets/images/irongym/iron_floor_5.jpg',
+    imageUrl: '/src/assets/images/irongym/iron_floor_5.webp',
+    width: 760,
+    height: 1014,
   },
 ];
 
@@ -232,26 +267,6 @@ export const IRON_GYM_INITIAL_REVIEWS: IronGymReview[] = [
     source: 'Hazara.pk Verified',
     createdAt: '2025-02-11T03:23:00.000Z',
   },
-  {
-    id: 'rev-ubaid-rashid',
-    authorName: 'Ubaid Ullah Rashid',
-    rating: 5,
-    title: 'Friendly coach and motivating training floor',
-    comment:
-      'Iron Gym is a great place for physical fitness. Jahangir Bhai is a very friendly and helpful trainer for both beginners and regular lifters.',
-    source: 'Hazara.pk Verified',
-    createdAt: '2025-03-23T23:25:00.000Z',
-  },
-  {
-    id: 'rev-ali',
-    authorName: 'Ali',
-    rating: 5,
-    title: 'Proper changing room, sound system, and diet guidance',
-    comment:
-      'Great place for physical fitness. Proper ventilation, training methods, diet plans, proper changing room, and free floor coaching with a clean environment and energetic sound system.',
-    source: 'Hazara.pk Verified',
-    createdAt: '2025-02-11T04:11:00.000Z',
-  },
 ];
 
 export const IRON_GYM_FAQS: IronGymFaqItem[] = [
@@ -274,7 +289,7 @@ export const IRON_GYM_FAQS: IronGymFaqItem[] = [
     category: 'Trial Visit',
     question: 'Is there a trial pass available?',
     answer:
-      'Yes. Use the Free Visit form above to reserve a complimentary floor trial pass (IRON-XXXX) for any Saturday through Thursday shift. Walk into our Jadoon Colony floor with your code for an equipment tour and goal assessment with zero upfront charge.',
+      'Yes. You can message us on WhatsApp or call 0310-9809394 to schedule a walk-in floor tour and equipment orientation Saturday through Thursday with Coach Jahangir Bhai before joining.',
   },
   {
     id: 'faq-ladies-timings',
@@ -298,4 +313,3 @@ export const IRON_GYM_FAQS: IronGymFaqItem[] = [
       'We are located on Murree Road in Jadoon Colony, Abbottabad, KPK, directly opposite MNAK Restaurant / Hotel and Orush CNG Station (GPS: 34.1573038, 73.2408844).',
   },
 ];
-

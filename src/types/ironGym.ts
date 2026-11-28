@@ -21,6 +21,8 @@ export interface IronGymZone {
   coachingNote: string;
   summary: string;
   imageUrl: string;
+  width: number;
+  height: number;
   imagePosition?: string;
 }
 
@@ -29,6 +31,8 @@ export interface IronGymGalleryItem {
   title: string;
   caption: string;
   imageUrl: string;
+  width: number;
+  height: number;
   imagePosition?: string;
 }
 
@@ -79,6 +83,11 @@ export interface IronGymFaqItem {
   category: string;
 }
 
-export type IronGymTheme = 'dark-iron' | 'light-energy';
-
-
+export interface LiteEnvironmentInput {
+  prefersReducedMotion: boolean;
+  coarsePointer: boolean;
+  canHover: boolean;
+  saveData?: boolean;
+  deviceMemory?: number;
+  effectiveType?: string;
+}

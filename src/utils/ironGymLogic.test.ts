@@ -5,13 +5,13 @@ import {
   buildGoalPlan,
   computeRatingSummary,
   filterZones,
-  getThemeLabel,
+  getActiveSectionId,
+  isLiteModeEnvironment,
   maskPakistaniPhone,
-  parseStoredTheme,
   shouldRevealSection,
   shouldShowScrollToTop,
+  splitWordsForWrap,
   toggleFaqItem,
-  toggleTheme,
   validatePakistaniPhone,
   validateReviewInput,
   validateTrialInput,
@@ -50,7 +50,6 @@ test('validatePakistaniPhone normalizes 03XX and +92 mobile formats and masks sa
 });
 
 test('validateTrialInput blocks Friday off-day bookings and enforces required fields', () => {
-  // 2026-12-04 is a Friday
   const fridayErrs = validateTrialInput({
     fullName: 'Bilal Khan',
     phone: '03109809394',
@@ -61,7 +60,6 @@ test('validateTrialInput blocks Friday off-day bookings and enforces required fi
   });
   assert.ok(fridayErrs.preferredDate);
 
-  // 2026-12-05 is a Saturday
   const satOk = validateTrialInput({
     fullName: 'Bilal Khan',
     phone: '03109809394',
@@ -101,22 +99,75 @@ test('toggleFaqItem expands collapsed items and collapses open items cleanly', (
   assert.deepEqual(afterClose, ['faq-peak-hours']);
 });
 
-test('shouldRevealSection triggers when section enters or passes viewport threshold', () => {
+test('shouldRevealSection triggers cleanly around 12% viewport entry', () => {
   assert.equal(shouldRevealSection(1100, 900), false);
-  assert.equal(shouldRevealSection(820, 900), true);
+  assert.equal(shouldRevealSection(780, 900), true);
   assert.equal(shouldRevealSection(-150, 900), true);
 });
 
-test('theme helpers toggle cleanly between Dark Iron and Light Energy', () => {
-  assert.equal(toggleTheme('dark-iron'), 'light-energy');
-  assert.equal(toggleTheme('light-energy'), 'dark-iron');
-  assert.equal(getThemeLabel('dark-iron'), 'Dark Iron');
-  assert.equal(getThemeLabel('light-energy'), 'Light Energy');
-  assert.equal(parseStoredTheme('light-energy'), 'light-energy');
-  assert.equal(parseStoredTheme('unknown'), 'dark-iron');
-  assert.equal(parseStoredTheme(null), 'dark-iron');
+test('isLiteModeEnvironment detects reduced motion, touch, save-data, low memory, and 2g', () => {
+  assert.equal(
+    isLiteModeEnvironment({
+      prefersReducedMotion: false,
+      coarsePointer: false,
+      canHover: true,
+      saveData: false,
+      deviceMemory: 8,
+      effectiveType: '4g',
+    }),
+    false
+  );
+  assert.equal(
+    isLiteModeEnvironment({
+      prefersReducedMotion: true,
+      coarsePointer: false,
+      canHover: true,
+    }),
+    true
+  );
+  assert.equal(
+    isLiteModeEnvironment({
+      prefersReducedMotion: false,
+      coarsePointer: true,
+      canHover: false,
+    }),
+    true
+  );
+  assert.equal(
+    isLiteModeEnvironment({
+      prefersReducedMotion: false,
+      coarsePointer: false,
+      canHover: true,
+      deviceMemory: 2,
+    }),
+    true
+  );
+  assert.equal(
+    isLiteModeEnvironment({
+      prefersReducedMotion: false,
+      coarsePointer: false,
+      canHover: true,
+      effectiveType: '2g',
+    }),
+    true
+  );
 });
 
+test('getActiveSectionId picks the latest section crossing the scroll-spy threshold', () => {
+  const sections = [
+    { id: 'about', topPx: -300 },
+    { id: 'zones', topPx: 90 },
+    { id: 'schedule', topPx: 820 },
+  ];
+  assert.equal(getActiveSectionId(sections, 140), 'zones');
+  assert.equal(getActiveSectionId([{ id: 'about', topPx: 400 }], 140), '');
+});
 
-
-
+test('splitWordsForWrap splits words cleanly without empty tokens', () => {
+  assert.deepEqual(splitWordsForWrap('  Push Harder.  Grow Stronger. '), [
+    'Push',
+    'Harder.',
+    'Grow',
+    'Stronger.',
+  ]);
+});

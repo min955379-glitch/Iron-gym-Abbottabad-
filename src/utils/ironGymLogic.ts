@@ -1,8 +1,8 @@
 import type {
   FitnessGoalKey,
   IronGymReview,
-  IronGymTheme,
   IronGymZone,
+  LiteEnvironmentInput,
   NewIronGymReviewInput,
   NewIronGymTrialInput,
   ZoneCategory,
@@ -41,7 +41,8 @@ export function buildGoalPlan(goal: FitnessGoalKey): GoalPlanSummary {
         goalTitle: 'Fat Loss & Stamina Conditioning',
         splitLabel: '4 Days Strength Circuit + 2 Days Treadmill / Cycling Intervals',
         stations: ['Treadmill & Upright Cycling', 'Precor Cable Circuit', 'Roman Chair Core Station'],
-        nutritionFocus: 'Calorie-controlled high-protein local meals included in Coach Jahangir’s free diet sheet.',
+        nutritionFocus:
+          'Calorie-controlled high-protein local meals included in Coach Jahangir’s free diet sheet.',
         recommendedZoneTitle: 'Treadmill & Indoor Cycling Zone',
       };
     case 'beginner-strength':
@@ -49,7 +50,8 @@ export function buildGoalPlan(goal: FitnessGoalKey): GoalPlanSummary {
         goalTitle: 'Beginner Form & Full-Body Foundation',
         splitLabel: '3–4 Days Full-Body Guided Floor Sessions (Sat – Thu)',
         stations: ['Precor Cable Pulldown', 'Light EZ-Bar Preacher Curl', 'Cardio Warm-Up Bike'],
-        nutritionFocus: 'Balanced maintenance protein + hydration habits tailored for students & working adults.',
+        nutritionFocus:
+          'Balanced maintenance protein + hydration habits tailored for students & working adults.',
         recommendedZoneTitle: 'Free Coaching & Diet Plans (Jahangir Bhai)',
       };
     case 'muscle':
@@ -58,7 +60,8 @@ export function buildGoalPlan(goal: FitnessGoalKey): GoalPlanSummary {
         goalTitle: 'Muscle Building & Hypertrophy',
         splitLabel: '5 Days Push / Pull / Legs + Arms Specialization',
         stations: ['Precor Cable Crossover', 'Preacher Curl & EZ Barbell', 'Braided Rope & Grip Plates'],
-        nutritionFocus: 'Progressive overload paired with protein-rich daily meal timing at zero extra coaching fee.',
+        nutritionFocus:
+          'Progressive overload paired with protein-rich daily meal timing at zero extra coaching fee.',
         recommendedZoneTitle: 'Free Weights & Bicep Preacher Floor',
       };
   }
@@ -149,7 +152,6 @@ export function computeRatingSummary(reviews: IronGymReview[]): {
   averageRating: number;
   totalReviews: number;
 } {
-  // Base Hazara.pk verified rating pool has 12 total 5.0 ratings (4 short star-only ratings + 8 detailed text reviews)
   const additionalUserReviews = reviews.filter((r) => r.source === 'Community Member');
   const baseCount = 12;
   const baseSum = 12 * 5.0;
@@ -177,21 +179,34 @@ export function shouldRevealSection(elementTopPx: number, viewportHeightPx: numb
   if (!Number.isFinite(elementTopPx) || !Number.isFinite(viewportHeightPx) || viewportHeightPx <= 0) {
     return true;
   }
-  return elementTopPx <= viewportHeightPx * 0.92;
+  return elementTopPx <= viewportHeightPx * 0.88;
 }
 
-export function toggleTheme(current: IronGymTheme): IronGymTheme {
-  return current === 'dark-iron' ? 'light-energy' : 'dark-iron';
+export function isLiteModeEnvironment(input: LiteEnvironmentInput): boolean {
+  if (input.prefersReducedMotion) return true;
+  if (input.coarsePointer || !input.canHover) return true;
+  if (input.saveData) return true;
+  if (typeof input.deviceMemory === 'number' && input.deviceMemory <= 2) return true;
+  if (input.effectiveType === '2g' || input.effectiveType === 'slow-2g') return true;
+  return false;
 }
 
-export function getThemeLabel(theme: IronGymTheme): string {
-  return theme === 'light-energy' ? 'Light Energy' : 'Dark Iron';
+export function getActiveSectionId(
+  sections: Array<{ id: string; topPx: number }>,
+  offsetPx = 140
+): string {
+  let active = '';
+  for (const section of sections) {
+    if (section.topPx <= offsetPx) {
+      active = section.id;
+    }
+  }
+  return active;
 }
 
-export function parseStoredTheme(value: string | null): IronGymTheme {
-  return value === 'light-energy' ? 'light-energy' : 'dark-iron';
+export function splitWordsForWrap(text: string): string[] {
+  return text
+    .trim()
+    .split(/\s+/)
+    .filter((word) => word.length > 0);
 }
-
-
-
-
