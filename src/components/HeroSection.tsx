@@ -70,47 +70,51 @@ export function HeroSection({ averageRating, totalReviews }: HeroSectionProps) {
                 <strong className="text-[#F4F4F5] font-semibold">Coach Jahangir Bhai</strong>.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href={IRON_GYM_PROFILE.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Message Iron Gym Abbottabad on WhatsApp"
-                  title="Message on WhatsApp"
-                  className="inline-flex items-center justify-center gap-2 min-h-12 px-5 py-3 text-sm font-semibold text-white bg-[#E11D48] hover:bg-[#BE123C] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
-                >
-                  <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                  <span>Message on WhatsApp</span>
-                </a>
+              <div className="flex gap-3 w-full flex-col sm:flex-row">
+                <div className="flex gap-3 w-full flex-col sm:flex-row flex-1">
+                  <a
+                    href={IRON_GYM_PROFILE.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Message Iron Gym Abbottabad on WhatsApp"
+                    title="Message on WhatsApp"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-12 px-5 py-3 text-sm font-semibold text-white bg-[#E11D48] hover:bg-[#BE123C] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
+                  >
+                    <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                    <span>Message on WhatsApp</span>
+                  </a>
 
-                <a
-                  href="#zones"
-                  onClick={(e) => handleAnchorJump(e, 'zones')}
-                  className="inline-flex items-center justify-center gap-2 min-h-12 px-5 py-3 text-sm font-semibold text-[#F4F4F5] border border-[var(--iron-line)] bg-[#161820] hover:border-[#D4AF37] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
-                >
-                  <span>Explore Training Floor</span>
-                  <ArrowDownRight className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
-                </a>
+                  <a
+                    href="#zones"
+                    onClick={(e) => handleAnchorJump(e, 'zones')}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-12 px-5 py-3 text-sm font-semibold text-[#F4F4F5] border border-[var(--iron-line)] bg-[#161820] hover:border-[#D4AF37] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
+                  >
+                    <span>Explore Training Floor</span>
+                    <ArrowDownRight className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
+                  </a>
+                </div>
 
-                <a
-                  href={IRON_GYM_PROFILE.telHref}
-                  aria-label={`Call Iron Gym ${IRON_GYM_PROFILE.phoneDisplay}`}
-                  title={`Call ${IRON_GYM_PROFILE.phoneDisplay}`}
-                  className="inline-flex items-center justify-center w-12 h-12 rounded-lg border border-[var(--iron-line)] bg-[#161820] text-[#D4AF37] hover:border-[#E11D48] hover:text-[#FB7185] transition-colors duration-150 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
-                >
-                  <Phone className="w-5 h-5" aria-hidden="true" />
-                </a>
+                <div className="flex flex-col sm:flex-row gap-2 flex-shrink-0">
+                  <a
+                    href={IRON_GYM_PROFILE.telHref}
+                    aria-label={`Call Iron Gym ${IRON_GYM_PROFILE.phoneDisplay}`}
+                    title={`Call ${IRON_GYM_PROFILE.phoneDisplay}`}
+                    className="inline-flex items-center justify-center w-12 h-12 rounded-lg border border-[var(--iron-line)] bg-[#161820] text-[#D4AF37] hover:border-[#E11D48] hover:text-[#FB7185] transition-colors duration-150 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
+                  >
+                    <Phone className="w-5 h-5" aria-hidden="true" />
+                  </a>
 
-                <a
-                  href={IRON_GYM_PROFILE.coordinates.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Open Iron Gym Abbottabad on Google Maps"
-                  title="Open Google Maps"
-                  className="inline-flex items-center justify-center w-12 h-12 rounded-lg border border-[var(--iron-line)] bg-[#161820] text-[#D4AF37] hover:border-[#E11D48] hover:text-[#FB7185] transition-colors duration-150 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
-                >
-                  <MapPin className="w-5 h-5" aria-hidden="true" />
-                </a>
+                  <a
+                    href={IRON_GYM_PROFILE.coordinates.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Open Iron Gym Abbottabad on Google Maps"
+                    title="Open Google Maps"
+                    className="inline-flex items-center justify-center w-12 h-12 rounded-lg border border-[var(--iron-line)] bg-[#161820] text-[#D4AF37] hover:border-[#E11D48] hover:text-[#FB7185] transition-colors duration-150 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
+                  >
+                    <MapPin className="w-5 h-5" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
             </div>
 
