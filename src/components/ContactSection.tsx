@@ -35,12 +35,12 @@ export function ContactSection() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-2 w-full">
               <a
                 href={IRON_GYM_PROFILE.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-12 px-5 inline-flex items-center gap-2 text-xs font-semibold text-white bg-[#E11D48] hover:bg-[#BE123C] rounded-lg transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
+                className="w-full sm:w-auto min-h-12 px-5 inline-flex items-center gap-2 text-xs font-semibold text-white bg-[#E11D48] hover:bg-[#BE123C] rounded-lg transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
               >
                 <WhatsAppIcon className="w-4 h-4 shrink-0" />
                 <span>WhatsApp</span>

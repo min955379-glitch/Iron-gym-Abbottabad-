@@ -14,6 +14,12 @@ export function AboutAndGallery() {
   const benefitIcons = [Award, ShieldCheck, Users, Wind];
 
   useEffect(() => {
+    if (lightboxOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+
     if (!lightboxOpen) return;
 
     const dialog = lightboxRef.current;
@@ -203,7 +209,7 @@ export function AboutAndGallery() {
             </div>
 
             <div
-              className="grid grid-cols-6 gap-2"
+              className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2"
               role="group"
               aria-label="Iron Gym Abbottabad photo gallery selector"
             >

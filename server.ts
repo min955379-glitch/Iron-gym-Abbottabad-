@@ -76,6 +76,8 @@ async function startServer() {
       server: {
         middlewareMode: true,
         hmr: false,
+        // Allow the Arena preview proxy host (and localhost) during development.
+        allowedHosts: true,
       },
       appType: 'spa',
     });
