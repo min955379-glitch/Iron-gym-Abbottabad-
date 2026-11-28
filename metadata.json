@@ -1,0 +1,6 @@
+{
+  "name": "Iron Gym — Abbottabad, KPK",
+  "description": "Official web platform for Iron Gym, Murree Road, Jadoon Colony, Abbottabad — strength and cardio training, free floor coaching by Jahangir Bhai, separate men's and ladies' timings, trial pass booking, and verified member reviews.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

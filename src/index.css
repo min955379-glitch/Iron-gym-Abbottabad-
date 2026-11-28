@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Inter", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root,
+:root[data-theme="dark-iron"] {
+  color-scheme: dark;
+  --bg-canvas: #0e0e10;
+  --bg-alt: #141416;
+  --bg-surface: #19191c;
+  --bg-surface-hover: #1c1c20;
+  --bg-footer: #09090b;
+  --bg-header: rgba(14, 14, 16, 0.95);
+  --bg-alert-danger: #1c1214;
+  --bg-gold-tint: rgba(226, 184, 87, 0.1);
+  --bg-crimson-tint: rgba(217, 43, 58, 0.15);
+  --border-hairline: #2a2a2f;
+  --border-strong: #34343b;
+  --border-hover: #3e3e46;
+  --text-primary: #ffffff;
+  --text-heading-soft: #f7f7f8;
+  --text-body: #b8b8c2;
+  --text-body-strong: #d4d4d8;
+  --text-label: #c8c8d0;
+  --text-muted: #9e9ea8;
+  --text-subtle: #8a8a94;
+  --text-placeholder: #71717a;
+  --accent-gold: #e2b857;
+  --accent-gold-hover: #f3ce73;
+  --accent-crimson: #d92b3a;
+  --accent-crimson-hover: #e53e4d;
+  --text-danger: #fb7185;
+}
+
+:root[data-theme="light-energy"] {
+  color-scheme: light;
+  --bg-canvas: #f8f8fb;
+  --bg-alt: #eeeef4;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f3f3f8;
+  --bg-footer: #e6e6ee;
+  --bg-header: rgba(248, 248, 251, 0.96);
+  --bg-alert-danger: #fef2f2;
+  --bg-gold-tint: rgba(154, 103, 4, 0.1);
+  --bg-crimson-tint: rgba(200, 30, 46, 0.08);
+  --border-hairline: #d4d4df;
+  --border-strong: #b9b9c8;
+  --border-hover: #9f9fb3;
+  --text-primary: #111116;
+  --text-heading-soft: #18181f;
+  --text-body: #3d3d48;
+  --text-body-strong: #272730;
+  --text-label: #2e2e38;
+  --text-muted: #525260;
+  --text-subtle: #5c5c6b;
+  --text-placeholder: #6e6e7d;
+  --accent-gold: #9a6704;
+  --accent-gold-hover: #7c5202;
+  --accent-crimson: #c81e2e;
+  --accent-crimson-hover: #b21827;
+  --text-danger: #c81e2e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-heading-soft);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
